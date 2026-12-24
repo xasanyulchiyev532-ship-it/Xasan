@@ -1,10 +1,52 @@
 [
  {
+  "id": "qonunlar",
+  "type": "folder",
+  "title": "Qonunlar",
+  "parent": ""
+ },
+ {
+  "id": "kodekslar",
+  "type": "folder",
+  "title": "Kodekslar",
+  "parent": ""
+ },
+ {
+  "id": "infografika",
+  "type": "folder",
+  "title": "Infografika",
+  "parent": ""
+ },
+ {
+  "id": "vositalar",
+  "type": "folder",
+  "title": "Vositalar",
+  "parent": ""
+ },
+ {
+  "id": "jk",
+  "type": "folder",
+  "title": "Jinoyat kodeksi",
+  "parent": "kodekslar"
+ },
+ {
+  "id": "jk-umumiy",
+  "type": "folder",
+  "title": "Umumiy qism",
+  "parent": "jk"
+ },
+ {
+  "id": "jk-maxsus",
+  "type": "folder",
+  "title": "Maxsus qism",
+  "parent": "jk"
+ },
+ {
   "id": "my0yurbvqrz3u",
   "file": "docs/my0yurbvqrz3u-my0yurf3.html",
   "type": "html",
   "size": 410868,
   "title": "Advokatura toʻgʻrisida qoʻllanma",
-  "cat": "Qonunlar"
+  "parent": "qonunlar"
  }
 ]
