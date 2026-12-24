@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qoʻllanmalarim</title>
 <style>
-:root{--bg:#f3f5f4;--card:#fff;--ink:#17211f;--mut:#64736f;--line:#dde4e2;--ac:#0f6b5c;--acbg:#e3f0ed;--red:#a9372c}
-[data-theme=dark]{--bg:#101615;--card:#19211f;--ink:#e8eeec;--mut:#94a5a0;--line:#2b3633;--ac:#4fb8a4;--acbg:#1d332e;--red:#e57c70}
+:root{--bg:#f4f5f8;--card:#fff;--ink:#172033;--mut:#636d80;--line:#e0e4ec;--ac:#1d4e89;--acbg:#e7eef8;--red:#a8452f;--redbg:#f8ebe7;--head:#17355c}
+[data-theme=dark]{--bg:#0f131b;--card:#181e29;--ink:#e8ebf2;--mut:#96a0b4;--line:#2a3242;--ac:#82ade6;--acbg:#1d2a40;--red:#eb9580;--redbg:#36231f;--head:#142541}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:96px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -42,9 +42,23 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 .sheet button{text-align:left}
 .danger{color:var(--red)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;max-width:90%;text-align:center}
+header{max-width:none;background:var(--head);color:#fff;padding:calc(16px + env(safe-area-inset-top)) max(14px,calc(50% - 366px)) 14px;border-radius:0 0 22px 22px}
+header h1{font-size:23px}
+header .row button{background:#ffffff1f;border-color:transparent;color:#fff;min-width:42px}
+header input{background:var(--card);color:var(--ink);border-color:transparent}
+.chip{background:#ffffff1a;border-color:#ffffff33;color:#fff}
+.chip.on{background:#fff;border-color:#fff;color:#17355c;font-weight:600}
+main{padding-top:8px}
+.item{border-radius:16px;box-shadow:0 1px 3px #17355c14}
+.item:active{background:var(--acbg)}
+.badge.pdf{background:var(--redbg)}
+#busy{position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:480px;margin:auto;z-index:25;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 28px #0003;display:flex;gap:12px;align-items:center}
+#busy i{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid var(--acbg);border-top-color:var(--ac);animation:spin .8s linear infinite}
+#busy span{min-width:0;overflow-wrap:anywhere}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f6b5c">
+<meta name="theme-color" content="#17355c">
 </head>
 <body>
 <header>
@@ -71,6 +85,7 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 
 <div class="sheet" id="sheet" hidden><div id="sbox"></div></div>
 <div id="toast" hidden></div>
+<div id="busy" role="status" hidden><i></i><span></span></div>
 
 <script src="pdf.worker.js"></script>
 <script src="pdf.js"></script>
@@ -83,7 +98,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-function guess(n){n=n.toLowerCase();if(/kodeks/.test(n))return'Kodekslar';if(/infograf/.test(n))return'Infografika';if(/qonun|togrisida|konstitutsiya/.test(n))return'Qonunlar';if(/kalkulyator|hamyon|xarajat|fon-|vosita/.test(n))return'Vositalar';return'Boshqa'}
+function guess(n){n=n.toLowerCase().replace(/['`‘’ʻʼ]/g,'');if(/kodeks/.test(n))return'Kodekslar';if(/infograf/.test(n))return'Infografika';if(/qonun|togrisida|konstitutsiya/.test(n))return'Qonunlar';if(/kalkulyator|hamyon|xarajat|fon-|vosita/.test(n))return'Vositalar';return'Boshqa'}
 
 /* ---------- GitHub (faqat egasi) ---------- */
 async function api(path,opt={},auth=gh){
@@ -116,11 +131,12 @@ async function upload(id,blob,type,meta){
     if(d){old=d.file;Object.assign(d,{file,type,size:blob.size})}else list.push({id,file,type,size:blob.size,...meta});return list},'Roʻyxat yangilandi');
   if(old)await removeFile(old);
 }
+function progress(t){$('busy').hidden=false;$('busy').lastElementChild.textContent=t}
 async function run(fn,ok){
   if(busy){toast('Avvalgi amal tugashini kuting');return}
-  busy=true;toast('Yuklanmoqda…');
+  busy=true;$('toast').hidden=true;progress('Yuklanmoqda…');
   try{await fn();toast(ok+'. Boshqalarda bir necha daqiqada koʻrinadi.')}catch(e){toast('Xato: '+e.message)}
-  busy=false;
+  busy=false;$('busy').hidden=true;
 }
 
 /* ---------- ro'yxat ---------- */
@@ -168,7 +184,7 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 function btn(t,fn,cls){const b=el('button',cls||'',t);b.onclick=fn;return b}
 $('add').onclick=()=>$('pick').click();
 $('pick').onchange=e=>{const files=[...e.target.files];e.target.value='';run(async()=>{
-  for(const f of files){const type=/\.pdf$/i.test(f.name)?'pdf':'html';
+  for(const [n,f] of files.entries()){progress('Yuklanmoqda '+(n+1)+'/'+files.length+': '+f.name);const type=/\.pdf$/i.test(f.name)?'pdf':'html';
     await upload(uid(),f,type,{title:f.name.replace(/\.(html?|pdf)$/i,'').replace(/[_-]+/g,' '),cat:cat!=='Hammasi'?cat:guess(f.name)})}},files.length+' ta fayl eʼlon qilindi')};
 let target=null;
 $('swap').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&target)run(()=>upload(target.id,f,/\.pdf$/i.test(f.name)?'pdf':'html'),'Fayl almashtirildi')};
