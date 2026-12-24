@@ -5,23 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qoʻllanmalarim</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fbf9f4">
 <style>
 /* ===== RANGLAR: dizaynni oʻzgartirish uchun shu yerdan boshlang ===== */
 :root{
-  --bg:#f7f9fc;      /* orqa fon */
-  --card:#ffffff;    /* kartochka va tepa qism */
-  --ink:#1f2a44;     /* asosiy matn */
-  --mut:#76819b;     /* kichik yozuv */
-  --line:#e6eaf2;    /* chiziqlar */
-  --ac:#3d7bf0;      /* tugma rangi */
-  --acbg:#eaf1ff;
-  --folder:#f6bd4a;  /* papka rangi */
-  --folder2:#e9a62b;
-  --red:#d9534f;
-  --redbg:#fdeeed;
+  --bg:#fbf9f4;      /* qogʻoz rangi (orqa fon) */
+  --card:#ffffff;    /* kartochkalar */
+  --ink:#22211f;     /* asosiy matn */
+  --mut:#77726a;     /* kichik yozuv */
+  --line:#e5dfd3;    /* chiziqlar */
+  --ac:#7b2d3b;      /* asosiy rang: tugma va ism */
+  --acbg:#f5ebe9;
+  /* javondagi papkalar ranglari */
+  --s1:#7b2d3b; --s2:#2f5d50; --s3:#27466e; --s4:#96691f;
+  --serif:Georgia,'Noto Serif',serif;
 }
-[data-theme=dark]{--bg:#12151d;--card:#1b202b;--ink:#e9ecf4;--mut:#98a2b8;--line:#2b3242;--ac:#6c9bf5;--acbg:#202c46;--redbg:#3a2224}
+[data-theme=dark]{--bg:#171614;--card:#201f1c;--ink:#ece8df;--mut:#a39d92;--line:#37342e;--ac:#d9929c;--acbg:#33252a}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px}
@@ -30,33 +29,41 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 svg{display:block;flex:none}
 
-header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) max(14px,calc(50% - 366px)) 12px}
+header{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
 .row{display:flex;gap:8px;align-items:center}
-.ib{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:19px;border:0;background:var(--bg)}
-h1{font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-input,select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-#q{margin-top:10px}
-#crumbs{display:flex;gap:2px;overflow-x:auto;align-items:center;margin-top:8px;color:var(--mut);font-size:14px}
-#crumbs button{border:0;background:none;padding:3px 4px;white-space:nowrap;color:var(--mut)}
-#crumbs button:last-child{color:var(--ac);font-weight:600}
+.ib{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:50%;background:none}
+.name{flex:1;min-width:0}
+h1{font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
+.sign{font:italic 14px var(--serif);color:var(--ac);margin-top:3px}
+.rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px;margin:12px 0}
+input,select{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+#crumbs{display:flex;gap:4px;overflow-x:auto;align-items:center;margin-top:10px;color:var(--mut);font-size:13px}
+#crumbs button{border:0;background:none;padding:2px 0;white-space:nowrap;color:var(--mut);border-radius:0;text-decoration:underline;text-underline-offset:3px}
+#crumbs button:last-child{color:var(--ink);font-weight:700;text-decoration:none}
 
-main{max-width:760px;margin:auto;padding:2px 14px}
-h2{font-size:13px;font-weight:600;color:var(--mut);margin:16px 2px 8px}
-.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.folder{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.folder b{font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.folder small{font-size:12px;color:var(--mut)}
-.folder .more{position:absolute;top:2px;right:0}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;cursor:pointer}
+main{max-width:760px;margin:auto;padding:4px 16px}
+h2{font:italic 400 15px var(--serif);color:var(--mut);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.folders{display:flex;flex-direction:column;gap:10px}
+.folder{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:6px 14px 14px 6px;cursor:pointer;overflow:hidden;min-height:68px}
+.spine{width:50px;flex:none;display:grid;place-items:center;color:#fff;font:700 17px var(--serif);box-shadow:inset -5px 0 0 #0000001f}
+.folder .info{padding:12px 14px;align-self:center}
+.folder .info b{font:700 17px/1.25 var(--serif)}
+.count{align-self:center;flex:none;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-right:12px;color:var(--mut)}
+.folder .more{align-self:center;margin:0 4px 0 -8px}
+.item{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 2px;cursor:pointer}
+.tag{flex:none;width:46px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;border:1.5px solid var(--s3);color:var(--s3);border-radius:4px;padding:3px 0;transform:rotate(-3deg)}
+.tag.pdf{border-color:var(--s1);color:var(--s1)}
+[data-theme=dark] .tag{border-color:var(--mut);color:var(--ink)}
 .item:active,.folder:active{background:var(--acbg)}
 .info{flex:1;min-width:0}
-.info b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}
+.info b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.35}
 .info small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
 .more{border:0;background:none;font-size:20px;padding:4px 10px;color:var(--mut)}
-.empty{text-align:center;color:var(--mut);padding:44px 20px;line-height:1.6}
-.empty svg{margin:0 auto 10px;opacity:.55}
+.empty{margin-top:22px;border:1.5px dashed var(--mut);border-radius:12px;padding:26px 20px;text-align:center;color:var(--mut);line-height:1.6}
+footer{max-width:760px;margin:30px auto 0;padding:0 16px;text-align:center;font:13px var(--serif);color:var(--mut)}
 
-#add{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;font-size:30px;padding:0;box-shadow:0 8px 20px #3d7bf055;z-index:2}
+#add{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));border-radius:99px;padding:14px 22px;box-shadow:0 6px 16px #0003;z-index:2}
 [hidden]{display:none!important}
 .screen{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
 .bar{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -68,8 +75,8 @@ iframe{flex:1;border:0;width:100%;background:#fff}
 .pg canvas{display:block;width:100%;height:100%}
 textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13px/1.5 monospace;resize:none}
 
-.sheet{position:fixed;inset:0;background:#1f2a4466;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet>div{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-height:88vh;overflow:auto}
+.sheet{position:fixed;inset:0;background:#22211f66;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-height:88vh;overflow:auto}
 .sheet button{text-align:left;display:flex;gap:10px;align-items:center;flex:none}
 .sheet button.main{justify-content:center}
 .sheet button.danger{color:var(--red)}
@@ -82,12 +89,16 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 </head>
 <body>
 <header>
-  <div class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button><h1 id="title">Qoʻllanmalarim</h1><button class="ib" id="reload" aria-label="Yangilash">↻</button><button class="ib" id="menu" aria-label="Menyu">☰</button></div>
+  <div class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button>
+    <div class="name"><h1 id="title">Qoʻllanmalarim</h1><div class="sign">© Xasan Yoʻlchiyev</div></div>
+    <button class="ib" id="reload" aria-label="Yangilash">↻</button><button class="ib" id="menu" aria-label="Menyu">☰</button></div>
+  <div class="rule"></div>
   <input id="q" placeholder="Barcha fayllardan qidirish…">
   <div id="crumbs"></div>
 </header>
 <main id="list"></main>
-<button id="add" class="main" aria-label="Qoʻshish" hidden>＋</button>
+<footer>© 2026 Xasan Yoʻlchiyev. Barcha huquqlar himoyalangan.</footer>
+<button id="add" class="main" hidden>＋ Qoʻshish</button>
 <input type="file" id="pick" accept=".html,.htm,.pdf,text/html,application/pdf" multiple hidden>
 <input type="file" id="swap" accept=".html,.htm,.pdf,text/html,application/pdf" hidden>
 
@@ -119,10 +130,8 @@ function progress(t){$('busy').hidden=false;$('busy').lastElementChild.textConte
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-const svg=s=>{const t=el('template');t.innerHTML=s;return t.content.firstChild};
-const folderIcon=w=>svg(`<svg width="${w}" height="${w*.8}" viewBox="0 0 60 48"><path d="M4 8a5 5 0 0 1 5-5h13l6 7h23a5 5 0 0 1 5 5v4H4z" style="fill:var(--folder2)"/><rect x="4" y="14" width="52" height="31" rx="5" style="fill:var(--folder)"/></svg>`);
-const fileIcon=type=>{const c=type==='pdf'?'var(--red)':'var(--ac)',b=type==='pdf'?'var(--redbg)':'var(--acbg)';
-  return svg(`<svg width="40" height="48" viewBox="0 0 40 48"><path d="M5 2h21l12 12v28a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" style="fill:${b}"/><path d="M26 2l12 12H29a3 3 0 0 1-3-3z" style="fill:${c};opacity:.35"/><text x="19.5" y="35" text-anchor="middle" font-size="10" font-weight="700" style="fill:${c}">${type==='pdf'?'PDF':'HTML'}</text></svg>`)};
+/* papka rangi eng yuqoridagi papkaga qarab tanlanadi, ichki papkalar ham shu rangda boʻladi */
+function color(d){const top=chain(d.id)[0],tops=children('').filter(isDir).sort(order);return 'var(--s'+(Math.max(0,tops.indexOf(top))%4+1)+')'}
 
 /* ---------- papkalar ---------- */
 const isDir=x=>x.type==='folder';
@@ -193,15 +202,16 @@ async function load(d){
 async function withData(d,fn){try{progress('Ochilmoqda…');const full=await load(d);fn(full)}catch(e){toast('Ochilmadi. Internetni tekshiring.')}$('busy').hidden=true}
 
 function moreBtn(x){const m=el('button','more','⋮');m.setAttribute('aria-label','Amallar');m.onclick=e=>{e.stopPropagation();actions(x)};return m}
-function folderTile(d){
-  const t=el('div','folder'),n=children(d.id).length;
-  t.append(folderIcon(52),el('b','',d.title),el('small','',n?n+' ta':'boʻsh'));
+function folderTile(d,n){
+  const t=el('div','folder'),sp=el('span','spine',String(n+1).padStart(2,'0')),inf=el('div','info'),count=children(d.id).length;
+  sp.style.background=color(d);inf.append(el('b','',d.title));
+  t.append(sp,inf,el('span','count',count?count+' ta':'boʻsh'));
   if(gh)t.append(moreBtn(d));t.onclick=()=>go(d.id);return t;
 }
 function fileRow(d,showPath){
   const i=el('div','item'),inf=el('div','info');
-  inf.append(el('b','',d.title),el('small','',showPath?pathName(parentOf(d)):d.type.toUpperCase()+' · '+size(d.size||0)));
-  i.append(fileIcon(d.type),inf);if(gh)i.append(moreBtn(d));i.onclick=()=>withData(d,openDoc);return i;
+  inf.append(el('b','',d.title),el('small','',showPath?pathName(parentOf(d)):size(d.size||0)));
+  i.append(el('span','tag '+d.type,d.type.toUpperCase()),inf);if(gh)i.append(moreBtn(d));i.onclick=()=>withData(d,openDoc);return i;
 }
 function render(){
   if(dir&&!byId(dir)&&items.length)dir='';
@@ -214,9 +224,9 @@ function render(){
   $('crumbs').scrollLeft=9999;
   const pool=q?items.filter(x=>x.title.toLowerCase().includes(q)):children(dir);
   const folders=pool.filter(isDir).sort(order),files=pool.filter(x=>!isDir(x)).sort(order),out=[];
-  if(folders.length){const g=el('div','folders');g.append(...folders.map(folderTile));out.push(el('h2','','Papkalar'),g)}
+  if(folders.length){const g=el('div','folders');g.append(...folders.map((f,n)=>folderTile(f,n)));out.push(el('h2','','Boʻlimlar'),g)}
   if(files.length)out.push(el('h2','','Fayllar'),...files.map(f=>fileRow(f,!!q)));
-  if(!out.length){const e=el('div','empty');e.append(folderIcon(72),el('div','',q?'Hech narsa topilmadi.':gh?'Bu papka boʻsh. Pastdagi ＋ tugmasi bilan papka yoki fayl qoʻshing.':'Hozircha fayl yoʻq.'));out.push(e)}
+  if(!out.length){const e=el('div','empty');e.append(el('div','',q?'Hech narsa topilmadi.':gh?'Bu papka boʻsh. Pastdagi ＋ tugmasi bilan papka yoki fayl qoʻshing.':'Hozircha fayl yoʻq.'));out.push(e)}
   $('list').replaceChildren(...out);
 }
 $('q').oninput=render;
@@ -233,8 +243,8 @@ function ask(label,value,done){
   i.onkeydown=e=>{if(e.key==='Enter')save()};sheet([el('b','',label),i,btn('Saqlash',save,'main')]);i.focus();i.select();
 }
 $('add').onclick=()=>{const here=dir;sheet([el('b','',pathName(here)),
-  btn('📁  Yangi papka',()=>ask('Papka nomi','',title=>run(()=>changeManifest(l=>[...l,{id:uid(),type:'folder',title,parent:here}],'Yangi papka'),'Papka yaratildi'))),
-  btn('📄  Fayl yuklash (HTML yoki PDF)',()=>{closeSheet();$('pick').click()})])};
+  btn('Yangi papka',()=>ask('Papka nomi','',title=>run(()=>changeManifest(l=>[...l,{id:uid(),type:'folder',title,parent:here}],'Yangi papka'),'Papka yaratildi'))),
+  btn('Fayl yuklash (HTML yoki PDF)',()=>{closeSheet();$('pick').click()})])};
 $('pick').onchange=e=>{const files=[...e.target.files],here=dir;e.target.value='';run(async()=>{
   for(const [n,f] of files.entries()){progress('Yuklanmoqda '+(n+1)+'/'+files.length+': '+f.name);const type=/\.pdf$/i.test(f.name)?'pdf':'html';
     await upload(uid(),f,type,{title:f.name.replace(/\.(html?|pdf)$/i,'').replace(/_+/g,' '),parent:here})}},files.length+' ta fayl yuklandi')};
@@ -245,7 +255,7 @@ function patch(id,values,msg,done){run(()=>changeManifest(l=>{Object.assign(l.fi
 function move(x){
   const rows=[el('b','','«'+x.title+'» qayerga koʻchirilsin?')];
   const add=(id,title,depth)=>{const b=btn('',()=>{closeSheet();patch(x.id,{parent:id},'Koʻchirildi','Koʻchirildi')});
-    b.style.marginLeft=depth*18+'px';b.append(folderIcon(22),el('span','',title+(id===parentOf(x)?' (hozir shu yerda)':'')));b.disabled=id===parentOf(x);rows.push(b)};
+    b.style.marginLeft=depth*18+'px';b.append(el('span','',depth?'└':'•'),el('span','',title+(id===parentOf(x)?' (hozir shu yerda)':'')));b.disabled=id===parentOf(x);rows.push(b)};
   const walk=(id,depth)=>children(id).filter(y=>isDir(y)&&y.id!==x.id).sort(order).forEach(y=>{add(y.id,y.title,depth);walk(y.id,depth+1)});
   add('','Bosh sahifa',0);walk('',1);sheet(rows);
 }
@@ -257,15 +267,15 @@ function remove(x){
       if(!folder)await removeFile(x.file)},'Oʻchirildi')},'danger'),btn('Bekor qilish',closeSheet)]);
 }
 function actions(x){
-  const list=[el('b','',x.title),btn('✏️  Nomini oʻzgartirish',()=>ask('Yangi nom',x.title,title=>patch(x.id,{title},'Nomi oʻzgartirildi','Saqlandi'))),btn('📂  Koʻchirish',()=>move(x))];
-  if(x.type==='html')list.push(btn('📝  Ichini tahrirlash',()=>{closeSheet();withData(x,edit)}));
-  if(!isDir(x))list.push(btn('🔁  Yangi fayl bilan almashtirish',()=>{closeSheet();target=x;$('swap').click()}));
-  list.push(btn('🗑  Oʻchirish',()=>remove(x),'danger'));sheet(list);
+  const list=[el('b','',x.title),btn('Nomini oʻzgartirish',()=>ask('Yangi nom',x.title,title=>patch(x.id,{title},'Nomi oʻzgartirildi','Saqlandi'))),btn('Koʻchirish',()=>move(x))];
+  if(x.type==='html')list.push(btn('Ichini tahrirlash',()=>{closeSheet();withData(x,edit)}));
+  if(!isDir(x))list.push(btn('Yangi fayl bilan almashtirish',()=>{closeSheet();target=x;$('swap').click()}));
+  list.push(btn('Oʻchirish',()=>remove(x),'danger'));sheet(list);
 }
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('qm-mode',t)}catch(e){}}
 $('menu').onclick=()=>{
   const dark=document.documentElement.dataset.theme==='dark';
-  const theme=btn(dark?'☀️  Yorugʻ rejim':'🌙  Tungi rejim',()=>{setTheme(dark?'light':'dark');closeSheet()});
+  const theme=btn(dark?'Yorugʻ rejim':'Tungi rejim',()=>{setTheme(dark?'light':'dark');closeSheet()});
   if(gh){sheet([el('b','','Egasi rejimi yoqilgan'),theme,btn('Chiqish (kalitni shu telefondan oʻchirish)',()=>{try{localStorage.removeItem('qm-owner')}catch(e){}gh=null;closeSheet();refresh()},'danger')]);return}
   const repo=el('input'),token=el('input');repo.placeholder='foydalanuvchi/repo';repo.value=defaultRepo();token.type='password';token.placeholder='GitHub kaliti (token)';
   sheet([theme,el('b','','Egasi uchun kirish'),repo,token,btn('Kirish',async()=>{
